@@ -1,12 +1,31 @@
-import 'dart:io';
-void main(){
-  print("Enter a number:");
-  int num = int.parse(stdin.readLineSync());
-  int reverse =0;
-  while(num>0){
-    int digit = num %10;
-    reverse=reverse*10+digit;
-    num=num~/10;
+void main() {
+  List<int>score = [8, 5, 1,3 ];
+  print(score);
+  analyzeScores(score);
+
+}
+void analyzeScores (List<int> num){
+  int sum=0;
+  for (int i=0;i<num.length;i++){
+    sum=sum + num[i];
   }
-  print("$reverse");
+  double average =sum / num.length;
+int above=0;
+int below=0;
+int equal=0;
+for (int i=0;i<num.length;i++) {
+  if (num[i] > average) {
+  above++;
+  }
+  else if(num[i] < average){
+    below++;
+  }
+  else{
+    equal++;
+  }
+}
+print("          ");
+print("Above average: $above");
+print("Below average: $below");
+print("Equal average: $equal");
 }

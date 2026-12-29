@@ -1,11 +1,16 @@
-import 'dart:io';
 void main(){
-  print("Enter a num");
-  int num = int.parse(stdin.readLineSync());
-  int sum =0;
-  for(int i=1;i<=num;i++){
-    sum=sum+i;
-
+  List<int >result = [8,0,1,5];
+  print(result);
+  getmin(result);
+  print("          ");
+  print(getmin(result));
+}
+int getmin(List <int>num){
+  int min=num[0];
+  for(int i =0;i< num.length;i++) {
+    if(min > num[i]){
+      min=num[i];
+    }
   }
-  print("The sum of natural num upto $num terms : $sum");
+  return min;
 }
